@@ -6,7 +6,9 @@ export const adminApi = {
   login: (email: string, password: string) => http.post<AdminSession>('/admin/login', { email, password }).then((r) => r.data),
   changePassword: (currentPassword: string, newPassword: string) =>
     http.patch('/admin/account/password', { currentPassword, newPassword }).then(() => undefined),
-  session: () => http.get<AdminSession>('/admin/session').then((r) => r.data),
+  /** The signed-in admin, or null when nobody is signed in (the server answers ok: false, not 401). */
+  session: () =>
+    http.get<Omit<AdminSession, 'ok'> & { ok: boolean }>('/admin/session').then((r) => (r.data.ok ? (r.data as AdminSession) : null)),
   logout: () => http.post('/admin/logout').then(() => undefined),
 
   listCafes: () => http.get<Cafe[]>('/admin/cafes').then((r) => r.data),

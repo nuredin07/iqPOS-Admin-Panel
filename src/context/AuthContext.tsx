@@ -25,6 +25,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     adminApi
       .session()
       .then((s) => {
+        if (!s) return setStatus('signed-out')
         setPinReveal(s.pinReveal)
         setEmail(s.email)
         setStatus('signed-in')
